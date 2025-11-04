@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Products - DigiKart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --text-muted: #b2bec3;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, var(--darker), var(--light));
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .filters-section {
+            background-color: var(--darker);
+            padding: 30px 0;
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            background-color: var(--light);
+            border: 1px solid var(--lighter);
+            border-radius: 25px;
+            color: var(--text);
+            font-size: 16px;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .filter-select {
+            padding: 10px 15px;
+            background-color: var(--light);
+            border: 1px solid var(--lighter);
+            border-radius: 8px;
+            color: var(--text);
+            min-width: 150px;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .products-section {
+            padding: 40px 0;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: var(--darker);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--light);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-category {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .product-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .seller-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .seller-name {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .stars {
+            color: #ffc107;
+        }
+        
+        .rating-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .tag {
+            background-color: var(--light);
+            color: var(--text-light);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+        
+        .cart-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .cart-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--primary);
+            color: var(--dark);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-light);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-light);
+        }
+        
+        @media (max-width: 768px) {
+            .filters-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+            
+            .filter-group {
+                justify-content: space-between;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <h1>DigiKart</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/digital-assets">Digital Assets</a></li>
+                        <li><a href="/professional-services">Professional Services</a></li>
+                        <li><a href="/browse">Browse</a></li>
+                        <li><a href="/seller">Sell</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="page-header">
+        <div class="container">
+            <h1>Browse Products & Services</h1>
+            <p>Discover amazing digital products and professional services</p>
+        </div>
+    </section>
+    
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search products, services, or sellers...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="filter-group">
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="gaming-pc">Gaming PCs</option>
+                        <option value="gaming-accessories">Gaming Accessories</option>
+                        <option value="design">Design Services</option>
+                        <option value="development">Development</option>
+                        <option value="education">Education</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="video-production">Video Production</option>
+                        <option value="web-development">Web Development</option>
+                    </select>
+                    <select id="priceFilter" class="filter-select">
+                        <option value="">All Prices</option>
+                        <option value="0-5000">Under ₹5,000</option>
+                        <option value="5000-15000">₹5,000 - ₹15,000</option>
+                        <option value="15000-50000">₹15,000 - ₹50,000</option>
+                        <option value="50000+">₹50,000+</option>
+                    </select>
+                    <select id="sortFilter" class="filter-select">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="reviews">Most Reviews</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="products-section">
+        <div class="container">
+            <div id="productsGrid" class="products-grid">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading products...
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <button class="cart-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+    
+    <script src="products-data.js"></script>
+    <script>
+        let products = [];
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let filteredProducts = [];
+        
+        // Sample products data (in real app, this would come from API)
+        const sampleProducts = [
+            {
+                id: 1,
+                title: "Premium Gaming PC Setup",
+                description: "High-end gaming PC with RTX 4080, Intel i7-13700K, 32GB RAM",
+                price: 125000,
+                category: "gaming-pc",
+                image: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=400",
+                seller: "TechGuru Store",
+                rating: 4.8,
+                reviews: 45,
+                tags: ["gaming", "high-performance", "rtx", "intel"]
+            },
+            {
+                id: 2,
+                title: "Professional Logo Design Package",
+                description: "Complete branding package with logo, business cards, and style guide",
+                price: 8500,
+                category: "design",
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400",
+                seller: "Creative Design Studio",
+                rating: 4.9,
+                reviews: 128,
+                tags: ["design", "logo", "branding", "professional"]
+            },
+            {
+                id: 3,
+                title: "React.js Web Development Course",
+                description: "Complete React.js course with projects and certification",
+                price: 4500,
+                category: "education",
+                image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400",
+                seller: "CodeMaster Academy",
+                rating: 4.7,
+                reviews: 89,
+                tags: ["react", "javascript", "web-development", "course"]
+            },
+            {
+                id: 4,
+                title: "Gaming Mechanical Keyboard",
+                description: "RGB backlit mechanical keyboard with Cherry MX switches",
+                price: 6500,
+                category: "gaming-accessories",
+                image: "https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=400",
+                seller: "Gaming Gear Pro",
+                rating: 4.6,
+                reviews: 234,
+                tags: ["gaming", "keyboard", "mechanical", "rgb"]
+            },
+            {
+                id: 5,
+                title: "Mobile App Development Service",
+                description: "Custom iOS and Android app development with modern UI/UX",
+                price: 35000,
+                category: "development",
+                image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400",
+                seller: "AppCraft Solutions",
+                rating: 4.8,
+                reviews: 67,
+                tags: ["mobile", "app", "ios", "android"]
+            },
+            {
+                id: 6,
+                title: "Digital Marketing Campaign",
+                description: "Complete social media marketing strategy and execution",
+                price: 15000,
+                category: "marketing",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400",
+                seller: "Digital Growth Hub",
+                rating: 4.7,
+                reviews: 156,
+                tags: ["marketing", "social-media", "advertising", "growth"]
+            },
+            {
+                id: 7,
+                title: "Gaming Chair Pro Max",
+                description: "Ergonomic gaming chair with lumbar support and RGB lighting",
+                price: 18500,
+                category: "gaming-accessories",
+                image: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=400",
+                seller: "ComfortZone Gaming",
+                rating: 4.5,
+                reviews: 178,
+                tags: ["gaming", "chair", "ergonomic", "rgb"]
+            },
+            {
+                id: 8,
+                title: "WordPress Website Package",
+                description: "Professional WordPress website with hosting and maintenance",
+                price: 12000,
+                category: "web-development",
+                image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=400",
+                seller: "WebCraft Studio",
+                rating: 4.6,
+                reviews: 92,
+                tags: ["wordpress", "website", "responsive", "hosting"]
+            },
+            {
+                id: 9,
+                title: "Gaming Headset Elite",
+                description: "7.1 surround sound gaming headset with noise cancellation",
+                price: 8500,
+                category: "gaming-accessories",
+                image: "https://images.unsplash.com/photo-1577174881658-0f30ed549adc?w=400",
+                seller: "AudioTech Gaming",
+                rating: 4.4,
+                reviews: 267,
+                tags: ["gaming", "headset", "audio", "wireless"]
+            },
+            {
+                id: 10,
+                title: "Video Editing Service",
+                description: "Professional video editing for YouTube, social media, and marketing",
+                price: 3500,
+                category: "video-production",
+                image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=400",
+                seller: "VideoMaster Pro",
+                rating: 4.8,
+                reviews: 134,
+                tags: ["video", "editing", "youtube", "social-media"]
+            }
+        ];
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            products = sampleProducts;
+            filteredProducts = [...products];
+            
+            // Check if user came from homepage with selected category
+            const selectedCategory = localStorage.getItem('selectedCategory');
+            if (selectedCategory) {
+                document.getElementById('categoryFilter').value = selectedCategory.toLowerCase();
+                localStorage.removeItem('selectedCategory'); // Clear after use
+            }
+            
+            // Check if user came from homepage with selected product
+            const selectedProduct = localStorage.getItem('selectedProduct');
+            if (selectedProduct) {
+                // Scroll to specific product or highlight it
+                const productElement = document.querySelector(`[data-product-id="${selectedProduct}"]`);
+                if (productElement) {
+                    productElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    productElement.style.border = '2px solid var(--primary)';
+                    setTimeout(() => {
+                        productElement.style.border = '';
+                    }, 3000);
+                }
+                localStorage.removeItem('selectedProduct'); // Clear after use
+            }
+            
+            renderProducts();
+            updateCartCount();
+            
+            // Add event listeners
+            document.getElementById('searchInput').addEventListener('input', filterProducts);
+            document.getElementById('categoryFilter').addEventListener('change', filterProducts);
+            document.getElementById('priceFilter').addEventListener('change', filterProducts);
+            document.getElementById('sortFilter').addEventListener('change', filterProducts);
+        });
+        
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = '<div class="no-results"><i class="fas fa-search"></i><h3>No products found</h3><p>Try adjusting your filters or search terms</p></div>';
+                return;
+            }
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card" data-product-id="${product.id}">
+                    <div class="product-image" style="background-image: url('${product.image}')">
+                        <div class="product-badge">Popular</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${getCategoryName(product.category)}</div>
+                        <h3 class="product-title">${product.title}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">₹${product.price.toLocaleString()}</div>
+                        <div class="seller-info">
+                            <div class="seller-avatar">${product.seller.charAt(0)}</div>
+                            <span class="seller-name">${product.seller}</span>
+                        </div>
+                        <div class="product-rating">
+                            <div class="stars">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5-Math.floor(product.rating))}</div>
+                            <span class="rating-text">${product.rating} (${product.reviews} reviews)</span>
+                        </div>
+                        <div class="product-tags">
+                            ${product.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary" onclick="addToCart(${product.id})">Add to Cart</button>
+                            <button class="btn btn-outline" onclick="viewProduct(${product.id})">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function getCategoryName(category) {
+            const categoryNames = {
+                'gaming-pc': 'Gaming PC',
+                'gaming-accessories': 'Gaming Accessories',
+                'design': 'Design Service',
+                'development': 'Development',
+                'education': 'Education',
+                'marketing': 'Marketing',
+                'video-production': 'Video Production',
+                'web-development': 'Web Development'
+            };
+            return categoryNames[category] || category;
+        }
+        
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const priceFilter = document.getElementById('priceFilter').value;
+            const sortFilter = document.getElementById('sortFilter').value;
+            
+            filteredProducts = products.filter(product => {
+                const matchesSearch = product.title.toLowerCase().includes(searchTerm) ||
+                                    product.description.toLowerCase().includes(searchTerm) ||
+                                    product.seller.toLowerCase().includes(searchTerm) ||
+                                    product.tags.some(tag => tag.toLowerCase().includes(searchTerm));
+                
+                const matchesCategory = !categoryFilter || product.category === categoryFilter;
+                
+                let matchesPrice = true;
+                if (priceFilter) {
+                    const [min, max] = priceFilter.split('-').map(p => p.replace('+', ''));
+                    if (max) {
+                        matchesPrice = product.price >= parseInt(min) && product.price <= parseInt(max);
+                    } else {
+                        matchesPrice = product.price >= parseInt(min);
+                    }
+                }
+                
+                return matchesSearch && matchesCategory && matchesPrice;
+            });
+            
+            // Sort products
+            switch (sortFilter) {
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    filteredProducts.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'reviews':
+                    filteredProducts.sort((a, b) => b.reviews - a.reviews);
+                    break;
+                default:
+                    // Keep original order for featured
+                    break;
+            }
+            
+            renderProducts();
+        }
+        
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // Show success message
+            showNotification('Added to cart!');
+        }
+        
+        function viewProduct(productId) {
+            // In a real app, this would navigate to product detail page
+            window.location.href = `/product/${productId}`;
+        }
+        
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        function toggleCart() {
+            // In a real app, this would open cart sidebar or navigate to cart page
+            window.location.href = '/cart';
+        }
+        
+        function showNotification(message) {
+            // Simple notification (in real app, use a proper notification library)
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--primary);
+                color: var(--dark);
+                padding: 15px 20px;
+                border-radius: 8px;
+                font-weight: 600;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+    
+    <style>
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</body>
+</html>

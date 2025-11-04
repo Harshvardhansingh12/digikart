@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiKart - Browse Listings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="OnlyGamers_CSS.css">
+    <link rel="stylesheet" href="BuyersListing_CSS.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="nav-header">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="https://cdn-icons-png.flaticon.com/512/5038/5038590.png" alt="DigiKart Logo" class="logo-img">
+                    <div class="logo-text">Digi<span>Kart</span></div>
+                </div>
+                
+                <nav class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="OnlyGamers.html"><i class="fas fa-gamepad"></i> Gaming Hub</a>
+                    <a href="BuyersListing.html" class="active"><i class="fas fa-shopping-cart"></i> Browse</a>
+                    <a href="seller.html"><i class="fas fa-store"></i> Sell</a>
+                </nav>
+                
+                <div class="auth-section">
+                    <button class="btn btn-outline" id="loginBtn">Log In</button>
+                    <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Listings Section -->
+    <main class="listings-container">
+        <div class="listings-header">
+            <h2><i class="fas fa-gamepad"></i> Current Listings</h2>
+            <div class="search-filter">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search items...">
+                </div>
+                <div class="filter-dropdown">
+                    <button class="filter-btn">
+                        <i class="fas fa-filter"></i> Filters
+                    </button>
+                    <div class="filter-menu">
+                        <div class="filter-section">
+                            <h4>Game</h4>
+                            <select>
+                                <option>All Games</option>
+                                <option>World of Warcraft</option>
+                                <option>League of Legends</option>
+                                <option>Valorant</option>
+                            </select>
+                        </div>
+                        <div class="filter-section">
+                            <h4>Price Range</h4>
+                            <div class="price-range">
+                                <input type="number" placeholder="Min" min="0">
+                                <span>to</span>
+                                <input type="number" placeholder="Max" min="0">
+                            </div>
+                        </div>
+                        <button class="apply-filters">Apply Filters</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="listings-grid">
+            <!-- Sample listings will be populated by JavaScript -->
+        </div>
+
+        <div class="pagination">
+            <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </main>
+
+    <!-- Reuse your footer from OnlyGamers.html -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">DigiKart</div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">How It Works</a>
+                <a href="#">Trust & Safety</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 DigiKart. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Particles JS -->
+    <div id="particles-js"></div>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="buyers-listing.js"></script>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    // Sample data - replace with actual API calls
+    const listingsData = [
+        {
+            id: 1,
+            title: "Dragon Slayer Sword",
+            game: "World of Warcraft",
+            price: 24.99,
+            seller: "EliteSeller",
+            time: "2h ago",
+            badge: "HOT",
+            image: "https://via.placeholder.com/300x200?text=Dragon+Sword"
+        },
+        {
+            id: 2,
+            title: "Legendary Skin Bundle",
+            game: "League of Legends",
+            price: 39.99,
+            seller: "SkinDealer",
+            time: "5h ago",
+            badge: "NEW",
+            image: "https://via.placeholder.com/300x200?text=Skin+Bundle"
+        },
+        // Add more sample data...
+    ];
+
+    const listingsGrid = document.querySelector('.listings-grid');
+    
+    // Render listings
+    function renderListings(listings) {
+        listingsGrid.innerHTML = '';
+        
+        listings.forEach(item => {
+            const listingCard = document.createElement('div');
+            listingCard.className = 'listing-card';
+            listingCard.innerHTML = `
+                ${item.badge ? `<span class="listing-badge">${item.badge}</span>` : ''}
+                <img src="${item.image}" alt="${item.title}" class="listing-image">
+                <h3 class="listing-title">${item.title}</h3>
+                <p class="listing-game"><i class="fas fa-gamepad"></i> ${item.game}</p>
+                <div class="listing-price">$${item.price.toFixed(2)}</div>
+                <div class="listing-meta">
+                    <span><i class="fas fa-user"></i> ${item.seller}</span>
+                    <span><i class="fas fa-clock"></i> ${item.time}</span>
+                </div>
+            `;
+            listingsGrid.appendChild(listingCard);
+        });
+    }
+    
+    // Initial render
+    renderListings(listingsData);
+    
+    // Search functionality
+    const searchInput = document.querySelector('.search-box input');
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const filtered = listingsData.filter(item => 
+            item.title.toLowerCase().includes(searchTerm) || 
+            item.game.toLowerCase().includes(searchTerm)
+        );
+        renderListings(filtered);
+    });
+    
+    // Pagination
+    const pageBtns = document.querySelectorAll('.page-btn');
+    pageBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            pageBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            // In a real app, you would fetch data for the selected page
+        });
+    });
+    
+    // Filter functionality would be expanded here
+    // You would add event listeners for the filter controls
+});
+</script>
+</html>

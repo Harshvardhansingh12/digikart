@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiKart - Digital & Professional Services Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #2b2d42;
+            --text-light: #8d99ae;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons .btn {
+            margin-left: 15px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(58, 12, 163, 0.1));
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: var(--text);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Role Selection */
+        .role-selection {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .role-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            width: 350px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .role-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(67, 97, 238, 0.1);
+        }
+        
+        .role-card.buyer {
+            border-top: 5px solid var(--primary);
+        }
+        
+        .role-card.seller {
+            border-top: 5px solid var(--accent);
+        }
+        
+        .role-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .role-card.gamer {
+        border-top: 5px solid #4CAF50;
+     }
+
+    .gamer .role-icon {
+    color: #4CAF50;
+    }
+        
+        .buyer .role-icon {
+            color: var(--primary);
+        }
+        
+        .seller .role-icon {
+            color: var(--accent);
+        }
+        
+        .role-card h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .role-card p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: var(--text-light);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* Service Categories */
+        .service-categories {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+        
+        .category-stats {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .category-stats span {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .price-range {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .category-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .category-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        /* Featured Products */
+        .featured-products {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .products-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+        
+        .product-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        .product-info p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .seller-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .seller-info span {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+        
+        .view-all-section {
+            text-align: center;
+        }
+
+        /* Gaming Sections */
+        .gaming-categories,
+        .gaming-items,
+        .gaming-stats {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(110, 68, 255, 0.05));
+            border-top: 3px solid var(--primary);
+        }
+
+        .gaming-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gaming-category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gaming-category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .gaming-category-card:hover::before {
+            left: 100%;
+        }
+
+        .gaming-category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(67, 97, 238, 0.2);
+            border-color: var(--primary);
+        }
+
+        .gaming-category-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #00d4ff, #6e44ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .gaming-category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .gaming-category-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .gaming-category-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .gaming-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .gaming-item-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .gaming-item-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(67, 97, 238, 0.2);
+            border-color: var(--primary);
+        }
+
+        .gaming-item-image {
+            height: 200px;
+            background: linear-gradient(135deg, #00d4ff, #6e44ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .gaming-item-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .gaming-item-content {
+            padding: 25px;
+        }
+
+        .gaming-item-category {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .gaming-item-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .gaming-item-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .gaming-item-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .gaming-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Loading styles */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            display: none;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .step h3 {
+            margin-bottom: 15px;
+        }
+        
+        .step p {
+            color: var(--text-light);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .role-selection {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .role-card {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .step {
+                margin-bottom: 30px;
+            }
+            
+            .step::after {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            
+            .auth-buttons {
+                margin-top: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/5038/5038590.png" alt="DigiKart Logo">
+                <div class="logo-text">DigiKart</div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/digital-assets">Digital Assets</a>
+                <a href="/professional-services">Professional Services</a>
+                <a href="/how-it-works">How It Works</a>
+                <a href="/about">About Us</a>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="/login" class="btn btn-outline">Log In</a>
+                <a href="/signup" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>India's Marketplace for Digital & Professional Services</h1>
+            <p>Buy and sell virtual assets or hire skilled professionals - all in one trusted platform</p>
+            
+            <div class="role-selection">
+                <div class="role-card buyer" onclick="window.location.href='/products'">
+                    <div class="role-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h2>I'm a Buyer</h2>
+                    <p>Looking for digital assets or professional services? Find trusted sellers and service providers.</p>
+                    <button class="btn btn-primary">Continue as Buyer</button>
+                </div>
+                
+                <div class="role-card seller" onclick="window.location.href='/seller'">
+                    <div class="role-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h2>I'm a Seller</h2>
+                    <p>Have digital products or professional skills to offer? List your services and reach customers nationwide.</p>
+                    <button class="btn btn-accent">Continue as Seller</button>
+                </div>
+                
+                <div class="role-card gamer" onclick="window.location.href='/gaming'"
+                    <div class="role-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h2>Gamers Only</h2>
+                    <p>🎮 <strong>Premium Gaming Marketplace</strong></p>
+                    <div style="text-align: left; font-size: 14px; margin: 15px 0; line-height: 1.6;">
+                        <p>• <strong>In-Game Assets:</strong> Rare skins, weapons, characters</p>
+                        <p>• <strong>Gaming Accounts:</strong> High-level accounts with progress</p>
+                        <p>• <strong>Virtual Currency:</strong> Coins, gems, and premium currency</p>
+                        <p>• <strong>Game Services:</strong> Boosting, coaching, carries</p>
+                        <p>• <strong>Digital Game Keys:</strong> Steam, Epic, Origin games</p>
+                    </div>
+                    <div style="background: rgba(76, 175, 80, 0.1); padding: 10px; border-radius: 8px; margin: 10px 0; font-size: 13px;">
+                        <strong>🔥 Featured Categories:</strong><br>
+                        Fortnite • Valorant • CS:GO • League of Legends • Minecraft
+                    </div>
+                    <button class="btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 24px; border: none; border-radius: 25px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">🚀 Enter Gaming Hub</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="service-categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Service Categories</h2>
+                <p>Explore our wide range of digital and professional services</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card" onclick="browseCategory('gaming-pc')">
+                    <div class="category-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Gaming PCs & Setups</h3>
+                    <p>High-performance gaming computers and accessories</p>
+                    <div class="category-stats">
+                        <span>150+ Products</span>
+                        <div class="price-range">₹15K - ₹2L</div>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="browseCategory('design')">
+                    <div class="category-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Design Services</h3>
+                    <p>Logo design, branding, UI/UX, and digital artwork</p>
+                    <div class="category-stats">
+                        <span>300+ Services</span>
+                        <div class="price-range">₹500 - ₹50K</div>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="browseCategory('development')">
+                    <div class="category-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Websites, web apps, mobile apps, and software solutions</p>
+                    <div class="category-stats">
+                        <span>200+ Developers</span>
+                        <div class="price-range">₹5K - ₹1L</div>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="browseCategory('marketing')">
+                    <div class="category-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Digital Marketing</h3>
+                    <p>SEO, social media marketing, content, and ad campaigns</p>
+                    <div class="category-stats">
+                        <span>100+ Marketers</span>
+                        <div class="price-range">₹2K - ₹25K</div>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="browseCategory('education')">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Online Courses</h3>
+                    <p>Programming, design, business, and skill development</p>
+                    <div class="category-stats">
+                        <span>80+ Courses</span>
+                        <div class="price-range">₹999 - ₹15K</div>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="browseCategory('gaming-accessories')">
+                    <div class="category-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Gaming Accessories</h3>
+                    <p>Keyboards, mice, headsets, chairs, and gaming gear</p>
+                    <div class="category-stats">
+                        <span>250+ Products</span>
+                        <div class="price-range">₹1K - ₹30K</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Products & Services</h2>
+                <p>Discover our most popular and trending items</p>
+            </div>
+            
+            <div class="products-showcase">
+                <div class="product-card" onclick="viewProduct(1)">
+                    <div class="product-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-desktop" style="color: white; font-size: 3rem;"></i>
+                        <div class="product-badge">Hot Deal</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Premium Gaming PC Setup</h4>
+                        <p>Intel i7 | RTX 4080 | 32GB RAM</p>
+                        <div class="product-price">₹1,25,000</div>
+                        <div class="seller-info">
+                            <span>by TechGuru Store</span>
+                            <div class="rating">★★★★★ (4.8)</div>
+                        </div>
+                        <button class="btn btn-primary">View Details</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="viewProduct(2)">
+                    <div class="product-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-palette" style="color: white; font-size: 3rem;"></i>
+                        <div class="product-badge">Top Rated</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Logo Design Package</h4>
+                        <p>Complete branding with unlimited revisions</p>
+                        <div class="product-price">₹8,500</div>
+                        <div class="seller-info">
+                            <span>by Creative Design Studio</span>
+                            <div class="rating">★★★★★ (4.9)</div>
+                        </div>
+                        <button class="btn btn-primary">Order Now</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="viewProduct(3)">
+                    <div class="product-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fab fa-react" style="color: white; font-size: 3rem;"></i>
+                        <div class="product-badge">Best Seller</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>React.js Development Course</h4>
+                        <p>40 hours | 5 projects | Certificate included</p>
+                        <div class="product-price">₹4,500</div>
+                        <div class="seller-info">
+                            <span>by CodeMaster Academy</span>
+                            <div class="rating">★★★★☆ (4.7)</div>
+                        </div>
+                        <button class="btn btn-primary">Enroll Now</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="viewProduct(4)">
+                    <div class="product-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                        <i class="fas fa-keyboard" style="color: #333; font-size: 3rem;"></i>
+                        <div class="product-badge">New</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Mechanical Gaming Keyboard</h4>
+                        <p>RGB Backlit | Cherry MX Switches</p>
+                        <div class="product-price">₹6,500</div>
+                        <div class="seller-info">
+                            <span>by Gaming Gear Pro</span>
+                            <div class="rating">★★★★☆ (4.6)</div>
+                        </div>
+                        <button class="btn btn-primary">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-all-section">
+                <a href="/products" class="btn btn-outline">
+                    <i class="fas fa-th-large"></i> View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gaming Sections (Hidden by default) -->
+    <section id="gaming-categories" class="gaming-categories" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="background: linear-gradient(135deg, #00d4ff, #6e44ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                    <i class="fas fa-gamepad"></i> Gaming Categories
+                </h2>
+                <p>Choose your favorite gaming platform and discover exclusive items</p>
+            </div>
+            
+            <div class="loading" id="gamingCategoriesLoading">
+                <div class="spinner"></div>
+                <p>Loading gaming categories...</p>
+            </div>
+            
+            <div class="categories-grid gaming-grid" id="gamingCategoriesGrid">
+                <!-- Gaming categories will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <section id="gaming-items" class="gaming-items" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="background: linear-gradient(135deg, #00d4ff, #6e44ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                    <i class="fas fa-star"></i> Featured Gaming Items
+                </h2>
+                <p>Rare and popular items from our gaming marketplace</p>
+            </div>
+            
+            <div class="loading" id="gamingItemsLoading">
+                <div class="spinner"></div>
+                <p>Loading gaming items...</p>
+            </div>
+            
+            <div class="products-showcase gaming-items-grid" id="gamingItemsGrid">
+                <!-- Gaming items will be loaded here -->
+            </div>
+
+            <div class="view-all-section">
+                <a href="#" class="btn btn-primary" onclick="showGamingListings()">
+                    <i class="fas fa-shopping-cart"></i> Browse All Gaming Items
+                </a>
+                <button class="btn btn-outline" onclick="hideGamingSection()">
+                    <i class="fas fa-arrow-left"></i> Back to Main
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="gaming-stats" class="gaming-stats" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="background: linear-gradient(135deg, #00d4ff, #6e44ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                    <i class="fas fa-chart-line"></i> Gaming Marketplace Stats
+                </h2>
+                <p>Live statistics from our gaming community</p>
+            </div>
+            
+            <div class="stats-grid gaming-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="gamingTotalItems">0</div>
+                    <div class="stat-label">Gaming Items</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="gamingActiveListings">0</div>
+                    <div class="stat-label">Active Listings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="gamingCompletedTrades">0</div>
+                    <div class="stat-label">Completed Trades</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="gamingHappyGamers">0</div>
+                    <div class="stat-label">Happy Gamers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How DigiKart Works</h2>
+                <p>Simple steps to get what you need or earn from your skills</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Your Account</h3>
+                    <p>Sign up as a buyer or seller in just a few minutes</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Browse or List</h3>
+                    <p>Find services you need or list what you offer</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Secure Transaction</h3>
+                    <p>Our escrow system protects both buyers and sellers</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Complete Service</h3>
+                    <p>Get your digital goods or service delivered as promised</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>DigiKart</h3>
+                    <p>India's trusted marketplace for digital assets and professional services.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Digital Assets</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Game Items</a></li>
+                        <li><a href="#">Digital Art</a></li>
+                        <li><a href="#">Software</a></li>
+                        <li><a href="#">NFTs</a></li>
+                        <li><a href="#">Virtual Currency</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Professional Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home Services</a></li>
+                        <li><a href="#">Tech Services</a></li>
+                        <li><a href="#">Tutoring</a></li>
+                        <li><a href="#">Business Services</a></li>
+                        <li><a href="#">Creative Work</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Trust & Safety</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 DigiKart. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Gaming Purchase Modal -->
+    <div id="gamingPurchaseModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px);">
+        <div class="modal-content" style="background-color: white; margin: 5% auto; padding: 40px; border-radius: 15px; width: 90%; max-width: 600px; position: relative;">
+            <span class="close" onclick="closeGamingPurchaseModal()" style="position: absolute; right: 20px; top: 20px; color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h2>Purchase Gaming Item</h2>
+            <div id="gamingPurchaseDetails">
+                <!-- Purchase details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Particles JS -->
+    <div id="particles-js"></div>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="digikart-main.js"></script>
+    
+    <script>
+        // Simple animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Role card hover effects
+            const roleCards = document.querySelectorAll('.role-card');
+            roleCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                    this.style.boxShadow = '0 15px 30px rgba(67, 97, 238, 0.15)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                    this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.05)';
+                });
+            });
+            
+            // Category card hover effects
+            const categoryCards = document.querySelectorAll('.category-card');
+            categoryCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+        });
+        
+        function browseCategory(category) {
+            // Store selected category in localStorage
+            localStorage.setItem('selectedCategory', category);
+            // Navigate to products page
+            window.location.href = 'digikart-products.html';
+        }
+        
+        function viewProduct(productId) {
+            // Store selected product ID and navigate to products page
+            localStorage.setItem('selectedProduct', productId);
+            window.location.href = 'digikart-products.html';
+        }
+        
+        function viewAllProducts() {
+            window.location.href = 'digikart-products.html';
+        }
+
+        // Gaming functionality
+        let gamingData = {
+            categories: [],
+            items: [],
+            stats: {}
+        };
+
+        async function showGamingSection() {
+            try {
+                console.log('Gaming section function called');
+                
+                // Hide main sections
+                const serviceCategories = document.querySelector('.service-categories');
+                const featuredProducts = document.querySelector('.featured-products');
+                const howItWorks = document.querySelector('.how-it-works');
+                
+                if (serviceCategories) serviceCategories.style.display = 'none';
+                if (featuredProducts) featuredProducts.style.display = 'none';
+                if (howItWorks) howItWorks.style.display = 'none';
+                
+                // Show gaming sections
+                const gamingCategories = document.getElementById('gaming-categories');
+                const gamingItems = document.getElementById('gaming-items');
+                const gamingStats = document.getElementById('gaming-stats');
+                
+                if (gamingCategories) gamingCategories.style.display = 'block';
+                if (gamingItems) gamingItems.style.display = 'block';
+                if (gamingStats) gamingStats.style.display = 'block';
+                
+                console.log('Gaming sections displayed');
+                
+                // Load gaming data
+                await loadGamingData();
+                
+                // Scroll to gaming section
+                if (gamingCategories) {
+                    gamingCategories.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                
+                console.log('Gaming section setup complete');
+            } catch (error) {
+                console.error('Error showing gaming section:', error);
+                alert('Error loading gaming section. Please try again.');
+            }
+        }
+
+        // Simple backup function for testing
+        function testGamingSection() {
+            console.log('Test gaming section called');
+            const gamingCategories = document.getElementById('gaming-categories');
+            const serviceCategories = document.querySelector('.service-categories');
+            
+            if (gamingCategories && serviceCategories) {
+                serviceCategories.style.display = 'none';
+                gamingCategories.style.display = 'block';
+                console.log('Gaming section shown');
+                
+                // Load basic fallback data
+                setTimeout(() => {
+                    loadFallbackData();
+                }, 100);
+                
+                // Scroll to section
+                gamingCategories.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                console.log('Elements not found:', { gamingCategories, serviceCategories });
+            }
+        }
+
+        // Make functions globally accessible
+        window.showGamingSection = showGamingSection;
+        window.testGamingSection = testGamingSection;
+
+        function hideGamingSection() {
+            // Show main sections
+            document.querySelector('.service-categories').style.display = 'block';
+            document.querySelector('.featured-products').style.display = 'block';
+            document.querySelector('.how-it-works').style.display = 'block';
+            
+            // Hide gaming sections
+            document.getElementById('gaming-categories').style.display = 'none';
+            document.getElementById('gaming-items').style.display = 'none';
+            document.getElementById('gaming-stats').style.display = 'none';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function loadGamingData() {
+            try {
+                console.log('Loading gaming data...');
+                
+                // Load categories
+                const categoriesLoading = document.getElementById('gamingCategoriesLoading');
+                if (categoriesLoading) categoriesLoading.classList.add('show');
+                
+                try {
+                    const categoriesResponse = await fetch('/api/gaming-data/categories');
+                    if (categoriesResponse.ok) {
+                        const categoriesData = await categoriesResponse.json();
+                        if (categoriesData.success) {
+                            gamingData.categories = categoriesData.data;
+                            renderGamingCategories();
+                        }
+                    }
+                } catch (catError) {
+                    console.error('Error loading categories:', catError);
+                    // Load fallback data
+                    loadFallbackCategories();
+                }
+                
+                if (categoriesLoading) categoriesLoading.classList.remove('show');
+
+                // Load items
+                const itemsLoading = document.getElementById('gamingItemsLoading');
+                if (itemsLoading) itemsLoading.classList.add('show');
+                
+                try {
+                    const itemsResponse = await fetch('/api/gaming-data/items');
+                    if (itemsResponse.ok) {
+                        const itemsData = await itemsResponse.json();
+                        if (itemsData.success) {
+                            gamingData.items = itemsData.data.filter(item => item.featured).slice(0, 6);
+                            renderGamingItems();
+                        }
+                    }
+                } catch (itemError) {
+                    console.error('Error loading items:', itemError);
+                    // Load fallback data
+                    loadFallbackItems();
+                }
+                
+                if (itemsLoading) itemsLoading.classList.remove('show');
+
+                // Load stats
+                loadGamingStats();
+                
+                console.log('Gaming data loaded');
+                
+            } catch (error) {
+                console.error('Error loading gaming data:', error);
+                // Clean up loading states
+                const categoriesLoading = document.getElementById('gamingCategoriesLoading');
+                const itemsLoading = document.getElementById('gamingItemsLoading');
+                if (categoriesLoading) categoriesLoading.classList.remove('show');
+                if (itemsLoading) itemsLoading.classList.remove('show');
+                
+                // Load fallback data
+                loadFallbackData();
+            }
+        }
+
+        function renderGamingCategories() {
+            const grid = document.getElementById('gamingCategoriesGrid');
+            
+            grid.innerHTML = gamingData.categories.map(category => `
+                <div class="gaming-category-card" onclick="openGamingCategory('${category.name}')">
+                    <div class="gaming-category-icon">
+                        <i class="${category.icon}"></i>
+                    </div>
+                    <h3>${category.name}</h3>
+                    <p>${category.description}</p>
+                    <div class="gaming-category-stats">
+                        <span>${category.itemCount.toLocaleString()} items</span>
+                        <span>Avg ₹${category.averagePrice.toLocaleString()}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderGamingItems() {
+            const grid = document.getElementById('gamingItemsGrid');
+            
+            grid.innerHTML = gamingData.items.map(item => `
+                <div class="gaming-item-card" onclick="openGamingItem('${item.id}')">
+                    <div class="gaming-item-image">
+                        ${getGameIcon(item.game)}
+                        <div class="gaming-item-badge">${item.gameSpecificData.rarity}</div>
+                    </div>
+                    <div class="gaming-item-content">
+                        <div class="gaming-item-category">${item.game} • ${item.category}</div>
+                        <h4 class="gaming-item-title">${item.name}</h4>
+                        <div class="gaming-item-price">₹${item.price.toLocaleString()}</div>
+                        <div class="gaming-item-meta">
+                            <span><i class="fas fa-eye"></i> ${item.views} views</span>
+                            <span><i class="fas fa-star"></i> Featured</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function loadGamingStats() {
+            try {
+                // Try to load from API, fallback to mock data
+                const response = await fetch('/api/gaming/stats');
+                const data = await response.json();
+                
+                if (data.success) {
+                    gamingData.stats = data.data;
+                } else {
+                    // Fallback to mock data
+                    gamingData.stats = {
+                        totalItems: 81320,
+                        availableItems: 67250,
+                        completedTransactions: 15680,
+                        happyGamers: 25400
+                    };
+                }
+            } catch (error) {
+                // Fallback to mock data
+                gamingData.stats = {
+                    totalItems: 81320,
+                    availableItems: 67250,
+                    completedTransactions: 15680,
+                    happyGamers: 25400
+                };
+            }
+            
+            renderGamingStats();
+        }
+
+        function renderGamingStats() {
+            document.getElementById('gamingTotalItems').textContent = gamingData.stats.totalItems?.toLocaleString() || '81,320';
+            document.getElementById('gamingActiveListings').textContent = gamingData.stats.availableItems?.toLocaleString() || '67,250';
+            document.getElementById('gamingCompletedTrades').textContent = gamingData.stats.completedTransactions?.toLocaleString() || '15,680';
+            document.getElementById('gamingHappyGamers').textContent = '25,400';
+            
+            // Animate numbers
+            animateGamingNumbers();
+        }
+
+        function animateGamingNumbers() {
+            const statNumbers = document.querySelectorAll('#gaming-stats .stat-number');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(entry.target.textContent.replace(/,/g, ''));
+                        countUpAnimation(entry.target, target);
+                    }
+                });
+            });
+
+            statNumbers.forEach(stat => observer.observe(stat));
+        }
+
+        function countUpAnimation(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, 20);
+        }
+
+        function getGameIcon(game) {
+            const icons = {
+                'Steam': '<i class="fab fa-steam"></i>',
+                'MMORPG': '<i class="fas fa-dragon"></i>',
+                'Mobile Games': '<i class="fas fa-mobile-alt"></i>',
+                'Console Games': '<i class="fas fa-gamepad"></i>',
+                'Game Currency': '<i class="fab fa-bitcoin"></i>',
+                'Rare Items': '<i class="fas fa-gem"></i>'
+            };
+            return icons[game] || '<i class="fas fa-gamepad"></i>';
+        }
+
+        function openGamingCategory(categoryName) {
+            alert(`Opening ${categoryName} category. This would show filtered gaming items for this category.`);
+        }
+
+        function openGamingItem(itemId) {
+            const item = gamingData.items.find(i => i.id === itemId);
+            if (!item) return;
+
+            const modal = document.getElementById('gamingPurchaseModal');
+            const details = document.getElementById('gamingPurchaseDetails');
+
+            details.innerHTML = `
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div style="font-size: 4rem; background: linear-gradient(135deg, #00d4ff, #6e44ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px;">
+                        ${getGameIcon(item.game)}
+                    </div>
+                    <h3>${item.name}</h3>
+                    <p style="color: var(--text-light); margin: 10px 0;">${item.description}</p>
+                    <div style="font-size: 2rem; color: var(--primary); font-weight: 700; margin: 20px 0;">
+                        ₹${item.price.toLocaleString()}
+                    </div>
+                </div>
+                
+                <div style="background: var(--light); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 15px;">Item Details</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.9rem;">
+                        <div><strong>Game:</strong> ${item.game}</div>
+                        <div><strong>Category:</strong> ${item.category}</div>
+                        <div><strong>Rarity:</strong> ${item.gameSpecificData.rarity}</div>
+                        <div><strong>Condition:</strong> ${item.gameSpecificData.condition}</div>
+                        <div><strong>Views:</strong> ${item.views}</div>
+                        <div><strong>Status:</strong> Available</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <button class="btn btn-primary" style="flex: 1;" onclick="purchaseGamingItem('${item.id}')">
+                        <i class="fas fa-shopping-cart"></i> Purchase Now
+                    </button>
+                    <button class="btn" style="background: var(--text-light); color: white;" onclick="closeGamingPurchaseModal()">
+                        Cancel
+                    </button>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        function closeGamingPurchaseModal() {
+            document.getElementById('gamingPurchaseModal').style.display = 'none';
+        }
+
+        async function purchaseGamingItem(itemId) {
+            const item = gamingData.items.find(i => i.id === itemId);
+            if (!item) return;
+
+            try {
+                // Show loading state
+                const details = document.getElementById('gamingPurchaseDetails');
+                details.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <div class="spinner"></div>
+                        <p>Processing your purchase...</p>
+                    </div>
+                `;
+
+                // Simulate purchase process
+                await new Promise(resolve => setTimeout(resolve, 2000));
+
+                // Show success message
+                details.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <div style="font-size: 4rem; color: #4CAF50; margin-bottom: 20px;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 style="color: #4CAF50; margin-bottom: 20px;">Purchase Successful!</h3>
+                        <p>Your gaming item "${item.name}" has been purchased successfully.</p>
+                        <p style="color: var(--text-light); margin: 15px 0;">Transaction ID: GT${Date.now()}</p>
+                        <button class="btn btn-primary" onclick="closeGamingPurchaseModal()" style="margin-top: 20px;">
+                            Continue
+                        </button>
+                    </div>
+                `;
+
+            } catch (error) {
+                console.error('Purchase error:', error);
+                const details = document.getElementById('gamingPurchaseDetails');
+                details.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <div style="font-size: 4rem; color: #f72585; margin-bottom: 20px;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 style="color: #f72585; margin-bottom: 20px;">Purchase Failed</h3>
+                        <p>There was an error processing your purchase. Please try again.</p>
+                        <button class="btn btn-primary" onclick="closeGamingPurchaseModal()" style="margin-top: 20px;">
+                            Close
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function showGamingListings() {
+            alert('This would show a comprehensive gaming marketplace with all items, advanced filtering, and purchase capabilities.');
+        }
+
+        // Fallback data functions
+        function loadFallbackCategories() {
+            gamingData.categories = [
+                {
+                    name: 'Steam Items',
+                    icon: 'fab fa-steam',
+                    description: 'CS:GO skins, Dota 2 items, TF2 hats and more',
+                    itemCount: 15420,
+                    averagePrice: 850
+                },
+                {
+                    name: 'MMORPG',
+                    icon: 'fas fa-dragon',
+                    description: 'WoW accounts, FFXIV gil, ESO gold and characters',
+                    itemCount: 8930,
+                    averagePrice: 2300
+                },
+                {
+                    name: 'Mobile Games',
+                    icon: 'fas fa-mobile-alt',
+                    description: 'PUBG UC, CoC accounts, mobile game currency',
+                    itemCount: 22150,
+                    averagePrice: 450
+                },
+                {
+                    name: 'Console Games',
+                    icon: 'fas fa-gamepad',
+                    description: 'FIFA coins, GTA money, Fortnite accounts',
+                    itemCount: 12680,
+                    averagePrice: 1200
+                },
+                {
+                    name: 'Game Currency',
+                    icon: 'fab fa-bitcoin',
+                    description: 'In-game currencies for all major games',
+                    itemCount: 18750,
+                    averagePrice: 320
+                },
+                {
+                    name: 'Rare Items',
+                    icon: 'fas fa-gem',
+                    description: 'Legendary skins, alpha items, discontinued content',
+                    itemCount: 3420,
+                    averagePrice: 15600
+                }
+            ];
+            renderGamingCategories();
+        }
+
+        function loadFallbackItems() {
+            gamingData.items = [
+                {
+                    id: 'gaming_1',
+                    name: 'AK-47 Redline (Field-Tested)',
+                    game: 'Steam',
+                    category: 'Weapon',
+                    description: 'Counter-Strike: Global Offensive AK-47 skin with Redline design.',
+                    price: 2500,
+                    gameSpecificData: { rarity: 'Rare', condition: 'Good' },
+                    featured: true,
+                    views: 156
+                },
+                {
+                    id: 'gaming_2',
+                    name: 'World of Warcraft Max Level Account',
+                    game: 'MMORPG',
+                    category: 'Account',
+                    description: 'Level 80 Hunter with rare mounts and achievements.',
+                    price: 15000,
+                    gameSpecificData: { rarity: 'Legendary', condition: 'Like New' },
+                    featured: true,
+                    views: 234
+                },
+                {
+                    id: 'gaming_3',
+                    name: 'PUBG Mobile UC (8100 + 2030 Bonus)',
+                    game: 'Mobile Games',
+                    category: 'Currency',
+                    description: 'PUBG Mobile Unknown Cash with bonus UC.',
+                    price: 5500,
+                    gameSpecificData: { rarity: 'Common', condition: 'New' },
+                    featured: true,
+                    views: 298
+                }
+            ];
+            renderGamingItems();
+        }
+
+        function loadFallbackData() {
+            loadFallbackCategories();
+            loadFallbackItems();
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('gamingPurchaseModal');
+            if (event.target === modal) {
+                closeGamingPurchaseModal();
+            }
+        });
+    </script>
+</body>
+</html>

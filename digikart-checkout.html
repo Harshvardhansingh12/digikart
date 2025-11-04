@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - DigiKart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #0099cc;
+            --accent: #ff6b35;
+            --success: #28a745;
+            --dark: #0a0a0a;
+            --darker: #1a1a1a;
+            --light: #2a2a2a;
+            --lighter: #3a3a3a;
+            --text: #ffffff;
+            --text-light: #b0b0b0;
+            --text-muted: #808080;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--darker);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .checkout-steps {
+            background-color: var(--darker);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+        }
+        
+        .step.active {
+            color: var(--primary);
+        }
+        
+        .step.completed {
+            color: var(--success);
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .step.active .step-number {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+        
+        .step.completed .step-number {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .checkout-section {
+            padding: 40px 0;
+        }
+        
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+        }
+        
+        .checkout-form {
+            background-color: var(--darker);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--light);
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--light);
+            border: 1px solid var(--lighter);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 16px;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-method {
+            padding: 15px;
+            background-color: var(--light);
+            border: 2px solid var(--lighter);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .payment-method.selected {
+            border-color: var(--primary);
+            background-color: rgba(0, 212, 255, 0.1);
+        }
+        
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .payment-method h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .payment-method p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .order-summary {
+            background-color: var(--darker);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--light);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        
+        .order-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .item-info {
+            flex: 1;
+        }
+        
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .item-details {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        
+        .item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+        }
+        
+        .summary-row:not(:last-child) {
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .summary-label {
+            color: var(--text-light);
+        }
+        
+        .summary-value {
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .total-row {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .place-order-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .place-order-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .place-order-btn:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .security-notice {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+        
+        .security-notice i {
+            color: var(--success);
+            margin-right: 5px;
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        
+        .loading-content {
+            background: var(--darker);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--light);
+        }
+        
+        .loading-spinner {
+            font-size: 3rem;
+            color: var(--primary);
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--darker);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--success);
+            display: none;
+            z-index: 10001;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <h1>DigiKart</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section class="checkout-steps">
+        <div class="container">
+            <div class="steps-container">
+                <div class="step completed">
+                    <div class="step-number">✓</div>
+                    <span>Cart</span>
+                </div>
+                <div class="step active">
+                    <div class="step-number">2</div>
+                    <span>Checkout</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <span>Payment</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <span>Confirmation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-container">
+                <div class="checkout-form">
+                    <form id="checkoutForm">
+                        <div class="form-section">
+                            <h3><i class="fas fa-user"></i> Contact Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3><i class="fas fa-map-marker-alt"></i> Billing Address</h3>
+                            <div class="form-group">
+                                <label for="address">Street Address *</label>
+                                <input type="text" id="address" name="address" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" name="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="state">State *</label>
+                                    <select id="state" name="state" required>
+                                        <option value="">Select State</option>
+                                        <option value="AP">Andhra Pradesh</option>
+                                        <option value="AR">Arunachal Pradesh</option>
+                                        <option value="AS">Assam</option>
+                                        <option value="BR">Bihar</option>
+                                        <option value="CT">Chhattisgarh</option>
+                                        <option value="GA">Goa</option>
+                                        <option value="GJ">Gujarat</option>
+                                        <option value="HR">Haryana</option>
+                                        <option value="HP">Himachal Pradesh</option>
+                                        <option value="JK">Jammu and Kashmir</option>
+                                        <option value="JH">Jharkhand</option>
+                                        <option value="KA">Karnataka</option>
+                                        <option value="KL">Kerala</option>
+                                        <option value="MP">Madhya Pradesh</option>
+                                        <option value="MH">Maharashtra</option>
+                                        <option value="MN">Manipur</option>
+                                        <option value="ML">Meghalaya</option>
+                                        <option value="MZ">Mizoram</option>
+                                        <option value="NL">Nagaland</option>
+                                        <option value="OR">Odisha</option>
+                                        <option value="PB">Punjab</option>
+                                        <option value="RJ">Rajasthan</option>
+                                        <option value="SK">Sikkim</option>
+                                        <option value="TN">Tamil Nadu</option>
+                                        <option value="TG">Telangana</option>
+                                        <option value="TR">Tripura</option>
+                                        <option value="UP">Uttar Pradesh</option>
+                                        <option value="UT">Uttarakhand</option>
+                                        <option value="WB">West Bengal</option>
+                                        <option value="DL">Delhi</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pincode">PIN Code *</label>
+                                    <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+                            <div class="payment-methods">
+                                <div class="payment-method selected" data-method="razorpay">
+                                    <i class="fas fa-credit-card"></i>
+                                    <h4>Razorpay</h4>
+                                    <p>Cards, UPI, Net Banking</p>
+                                </div>
+                                <div class="payment-method" data-method="paytm">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <h4>Paytm</h4>
+                                    <p>Wallet & UPI</p>
+                                </div>
+                                <div class="payment-method" data-method="upi">
+                                    <i class="fas fa-qrcode"></i>
+                                    <h4>UPI Direct</h4>
+                                    <p>Pay with UPI ID</p>
+                                </div>
+                                <div class="payment-method" data-method="cod">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <h4>Cash on Delivery</h4>
+                                    <p>Pay when delivered</p>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="order-summary">
+                    <h3 class="summary-title">Order Summary</h3>
+                    <div id="orderItems"></div>
+                    <div id="orderTotals"></div>
+                    <button class="place-order-btn" onclick="processPayment()">
+                        <i class="fas fa-lock"></i> Place Order
+                    </button>
+                    <div class="security-notice">
+                        <i class="fas fa-shield-alt"></i>
+                        Your payment information is secure and encrypted
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner"></i>
+            </div>
+            <h3>Processing Payment...</h3>
+            <p>Please do not close this window</p>
+        </div>
+    </div>
+    
+    <div class="success-message" id="successMessage">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>Order Placed Successfully!</h2>
+        <p>Your order has been confirmed and you will receive an email shortly.</p>
+        <p><strong>Order ID:</strong> <span id="orderId"></span></p>
+        <button class="place-order-btn" onclick="goToHome()" style="margin-top: 20px;">
+            Continue Shopping
+        </button>
+    </div>
+    
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let selectedPaymentMethod = 'razorpay';
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            if (cart.length === 0) {
+                window.location.href = '/cart';
+                return;
+            }
+            
+            renderOrderSummary();
+            setupPaymentMethods();
+            
+            // Pre-fill form if user is logged in
+            const userEmail = localStorage.getItem('userEmail');
+            const userName = localStorage.getItem('userName');
+            if (userEmail) {
+                document.getElementById('email').value = userEmail;
+            }
+            if (userName) {
+                document.getElementById('firstName').value = userName;
+            }
+        });
+        
+        function renderOrderSummary() {
+            const orderItems = document.getElementById('orderItems');
+            const orderTotals = document.getElementById('orderTotals');
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.18;
+            const shipping = subtotal > 10000 ? 0 : 500;
+            const total = subtotal + tax + shipping;
+            
+            orderItems.innerHTML = cart.map(item => `
+                <div class="order-item">
+                    <div class="item-image" style="background-image: url('${item.image}')"></div>
+                    <div class="item-info">
+                        <div class="item-name">${item.title}</div>
+                        <div class="item-details">Qty: ${item.quantity} | by ${item.seller}</div>
+                    </div>
+                    <div class="item-price">₹${(item.price * item.quantity).toLocaleString()}</div>
+                </div>
+            `).join('');
+            
+            orderTotals.innerHTML = `
+                <div class="summary-row">
+                    <span class="summary-label">Subtotal</span>
+                    <span class="summary-value">₹${subtotal.toLocaleString()}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">GST (18%)</span>
+                    <span class="summary-value">₹${tax.toLocaleString()}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Shipping</span>
+                    <span class="summary-value">${shipping === 0 ? 'Free' : '₹' + shipping.toLocaleString()}</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span class="summary-label">Total</span>
+                    <span class="summary-value">₹${total.toLocaleString()}</span>
+                </div>
+            `;
+        }
+        
+        function setupPaymentMethods() {
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedPaymentMethod = this.dataset.method;
+                });
+            });
+        }
+        
+        function processPayment() {
+            const form = document.getElementById('checkoutForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            // Show loading overlay
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const tax = subtotal * 0.18;
+                const shipping = subtotal > 10000 ? 0 : 500;
+                const total = subtotal + tax + shipping;
+                
+                // Generate order ID
+                const orderId = 'DK' + Date.now();
+                
+                // In a real app, this would integrate with actual payment gateway
+                switch (selectedPaymentMethod) {
+                    case 'razorpay':
+                        initiateRazorpayPayment(total, orderId);
+                        break;
+                    case 'paytm':
+                        initiatePaytmPayment(total, orderId);
+                        break;
+                    case 'upi':
+                        initiateUPIPayment(total, orderId);
+                        break;
+                    case 'cod':
+                        processCODOrder(orderId);
+                        break;
+                    default:
+                        initiateRazorpayPayment(total, orderId);
+                }
+            }, 2000);
+        }
+        
+        function initiateRazorpayPayment(amount, orderId) {
+            // In a real app, this would use Razorpay SDK
+            setTimeout(() => {
+                completeOrder(orderId, 'razorpay');
+            }, 3000);
+        }
+        
+        function initiatePaytmPayment(amount, orderId) {
+            // In a real app, this would use Paytm SDK
+            setTimeout(() => {
+                completeOrder(orderId, 'paytm');
+            }, 3000);
+        }
+        
+        function initiateUPIPayment(amount, orderId) {
+            // In a real app, this would show UPI QR code or redirect to UPI app
+            setTimeout(() => {
+                completeOrder(orderId, 'upi');
+            }, 3000);
+        }
+        
+        function processCODOrder(orderId) {
+            // COD orders are processed immediately
+            setTimeout(() => {
+                completeOrder(orderId, 'cod');
+            }, 1000);
+        }
+        
+        function completeOrder(orderId, paymentMethod) {
+            // Save order to localStorage (in real app, save to database)
+            const order = {
+                id: orderId,
+                items: cart,
+                customer: {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: {
+                        street: document.getElementById('address').value,
+                        city: document.getElementById('city').value,
+                        state: document.getElementById('state').value,
+                        pincode: document.getElementById('pincode').value
+                    }
+                },
+                paymentMethod: paymentMethod,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) * 1.18 + (cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) > 10000 ? 0 : 500),
+                status: paymentMethod === 'cod' ? 'confirmed' : 'paid',
+                createdAt: new Date().toISOString()
+            };
+            
+            // Save order
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // Clear cart
+            localStorage.removeItem('cart');
+            
+            // Hide loading and show success
+            document.getElementById('loadingOverlay').style.display = 'none';
+            document.getElementById('orderId').textContent = orderId;
+            document.getElementById('successMessage').style.display = 'block';
+        }
+        
+        function goToHome() {
+            window.location.href = '/';
+        }
+        
+        // Auto-fill PIN code based on city (demo feature)
+        document.getElementById('city').addEventListener('change', function() {
+            const cityPincodes = {
+                'Mumbai': '400001',
+                'Delhi': '110001',
+                'Bangalore': '560001',
+                'Chennai': '600001',
+                'Hyderabad': '500001',
+                'Pune': '411001',
+                'Kolkata': '700001',
+                'Ahmedabad': '380001'
+            };
+            
+            const pincode = cityPincodes[this.value];
+            if (pincode) {
+                document.getElementById('pincode').value = pincode;
+            }
+        });
+    </script>
+    
+    <!-- Razorpay SDK (for real integration) -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Assets - DigiKart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #2b2d42;
+            --text-light: #8d99ae;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .categories {
+            padding: 80px 0;
+        }
+        
+        .categories h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-card i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .category-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .category-card .price-range {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .featured {
+            background: white;
+            padding: 80px 0;
+        }
+        
+        .featured h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .product-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .seller-info img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+        
+        .seller-info span {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+        }
+        
+        .stats {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <h1>DigiKart</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/digital-assets">Digital Assets</a></li>
+                        <li><a href="/professional-services">Professional Services</a></li>
+                        <li><a href="/how-it-works">How It Works</a></li>
+                        <li><a href="/about">About Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Digital Assets Marketplace</h1>
+            <p>Discover, buy, and sell premium digital assets from verified creators across India</p>
+        </div>
+    </section>
+    
+    <section class="categories">
+        <div class="container">
+            <h2>Browse Digital Asset Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="window.location.href='/browse?category=graphics'">
+                    <i class="fas fa-palette"></i>
+                    <h3>Graphics & Design</h3>
+                    <p>Logos, illustrations, UI designs, and creative graphics</p>
+                    <div class="price-range">₹500 - ₹50,000</div>
+                </div>
+                
+                <div class="category-card" onclick="window.location.href='/browse?category=software'">
+                    <i class="fas fa-code"></i>
+                    <h3>Software & Scripts</h3>
+                    <p>Web templates, plugins, mobile apps, and code scripts</p>
+                    <div class="price-range">₹1,000 - ₹1,00,000</div>
+                </div>
+                
+                <div class="category-card" onclick="window.location.href='/browse?category=digital-art'">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Digital Art & NFTs</h3>
+                    <p>Original digital artwork, NFT collections, and creative pieces</p>
+                    <div class="price-range">₹2,000 - ₹5,00,000</div>
+                </div>
+                
+                <div class="category-card" onclick="window.location.href='/browse?category=gaming'">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Gaming Assets</h3>
+                    <p>Game accounts, in-game items, virtual currency, and skins</p>
+                    <div class="price-range">₹100 - ₹25,000</div>
+                </div>
+                
+                <div class="category-card" onclick="window.location.href='/browse?category=music'">
+                    <i class="fas fa-music"></i>
+                    <h3>Music & Audio</h3>
+                    <p>Beats, sound effects, voice-overs, and audio productions</p>
+                    <div class="price-range">₹300 - ₹15,000</div>
+                </div>
+                
+                <div class="category-card" onclick="window.location.href='/browse?category=ebooks'">
+                    <i class="fas fa-book"></i>
+                    <h3>E-books & Courses</h3>
+                    <p>Educational content, tutorials, guides, and online courses</p>
+                    <div class="price-range">₹200 - ₹10,000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="featured">
+        <div class="container">
+            <h2>Featured Digital Assets</h2>
+            <div class="featured-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Modern Mobile App UI Kit</h4>
+                        <p>Complete UI kit with 50+ screens for iOS and Android apps</p>
+                        <div class="product-price">₹3,500</div>
+                        <div class="seller-info">
+                            <img src="https://via.placeholder.com/30x30/4361ee/ffffff?text=A" alt="Seller">
+                            <span>by Design Studio</span>
+                        </div>
+                        <a href="/browse" class="btn">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-wordpress"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>WordPress Business Theme</h4>
+                        <p>Responsive business theme with customizable layouts</p>
+                        <div class="product-price">₹2,800</div>
+                        <div class="seller-info">
+                            <img src="https://via.placeholder.com/30x30/f72585/ffffff?text=B" alt="Seller">
+                            <span>by ThemeCreator</span>
+                        </div>
+                        <a href="/browse" class="btn">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Premium Logo Collection</h4>
+                        <p>50 high-quality logo designs for various industries</p>
+                        <div class="product-price">₹5,200</div>
+                        <div class="seller-info">
+                            <img src="https://via.placeholder.com/30x30/3a0ca3/ffffff?text=C" alt="Seller">
+                            <span>by LogoMaster</span>
+                        </div>
+                        <a href="/browse" class="btn">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>AI Chatbot Script</h4>
+                        <p>Ready-to-use chatbot with natural language processing</p>
+                        <div class="product-price">₹8,500</div>
+                        <div class="seller-info">
+                            <img src="https://via.placeholder.com/30x30/4361ee/ffffff?text=D" alt="Seller">
+                            <span>by TechSolutions</span>
+                        </div>
+                        <a href="/browse" class="btn">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Royalty-Free Music Pack</h4>
+                        <p>25 high-quality background tracks for videos and games</p>
+                        <div class="product-price">₹1,800</div>
+                        <div class="seller-info">
+                            <img src="https://via.placeholder.com/30x30/f72585/ffffff?text=E" alt="Seller">
+                            <span>by SoundStudio</span>
+                        </div>
+                        <a href="/browse" class="btn">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Complete Web Development Course</h4>
+                        <p>Learn HTML, CSS, JavaScript, and React from scratch</p>
+                        <div class="product-price">₹4,500</div>
+                        <div class="seller-info">
+                            <img src="https://via.placeholder.com/30x30/3a0ca3/ffffff?text=F" alt="Seller">
+                            <span>by CodeAcademy</span>
+                        </div>
+                        <a href="/browse" class="btn">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number">25,000+</div>
+                    <div class="stat-label">Digital Assets</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">5,000+</div>
+                    <div class="stat-label">Verified Sellers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50,000+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">₹10Cr+</div>
+                    <div class="stat-label">Total Sales</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Selling?</h2>
+            <p>Join thousands of creators earning from their digital assets on DigiKart</p>
+            <a href="/seller" class="btn">Start Selling Today</a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 DigiKart. All rights reserved. | India's premier digital assets marketplace</p>
+        </div>
+    </footer>
+</body>
+</html>

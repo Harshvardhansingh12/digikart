@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Services - DigiKart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #2b2d42;
+            --text-light: #8d99ae;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services {
+            padding: 80px 0;
+        }
+        
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-card i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .service-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .service-card .price-range {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .tag {
+            background: var(--light);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .professionals {
+            background: white;
+            padding: 80px 0;
+        }
+        
+        .professionals h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+        }
+        
+        .professionals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .professional-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .professional-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .professional-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+        
+        .professional-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .professional-card .specialty {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .professional-card .rating {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .stars {
+            color: #ffc107;
+        }
+        
+        .professional-card .rate {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .skill-tag {
+            background: white;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            border: 1px solid #dee2e6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+        }
+        
+        .how-it-works {
+            padding: 80px 0;
+        }
+        
+        .how-it-works h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .step i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .stats {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <h1>DigiKart</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/digital-assets">Digital Assets</a></li>
+                        <li><a href="/professional-services">Professional Services</a></li>
+                        <li><a href="/how-it-works">How It Works</a></li>
+                        <li><a href="/about">About Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Professional Services</h1>
+            <p>Connect with India's top freelancers and service providers for all your business needs</p>
+        </div>
+    </section>
+    
+    <section class="services">
+        <div class="container">
+            <h2>Browse Service Categories</h2>
+            <div class="services-grid">
+                <div class="service-card" onclick="window.location.href='/browse?category=web-development'">
+                    <i class="fas fa-code"></i>
+                    <h3>Web Development</h3>
+                    <p>Custom websites, web applications, and e-commerce solutions</p>
+                    <div class="price-range">Starting from ₹5,000</div>
+                    <div class="service-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">WordPress</span>
+                        <span class="tag">PHP</span>
+                        <span class="tag">Node.js</span>
+                    </div>
+                </div>
+                
+                <div class="service-card" onclick="window.location.href='/browse?category=mobile-development'">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobile App Development</h3>
+                    <p>iOS and Android app development with modern frameworks</p>
+                    <div class="price-range">Starting from ₹15,000</div>
+                    <div class="service-tags">
+                        <span class="tag">Flutter</span>
+                        <span class="tag">React Native</span>
+                        <span class="tag">iOS</span>
+                        <span class="tag">Android</span>
+                    </div>
+                </div>
+                
+                <div class="service-card" onclick="window.location.href='/browse?category=graphic-design'">
+                    <i class="fas fa-palette"></i>
+                    <h3>Graphic Design</h3>
+                    <p>Logo design, branding, marketing materials, and visual identity</p>
+                    <div class="price-range">Starting from ₹1,500</div>
+                    <div class="service-tags">
+                        <span class="tag">Photoshop</span>
+                        <span class="tag">Illustrator</span>
+                        <span class="tag">Figma</span>
+                        <span class="tag">Branding</span>
+                    </div>
+                </div>
+                
+                <div class="service-card" onclick="window.location.href='/browse?category=content-writing'">
+                    <i class="fas fa-pen-fancy"></i>
+                    <h3>Content Writing</h3>
+                    <p>Blog posts, copywriting, SEO content, and technical documentation</p>
+                    <div class="price-range">Starting from ₹500</div>
+                    <div class="service-tags">
+                        <span class="tag">SEO</span>
+                        <span class="tag">Blog Writing</span>
+                        <span class="tag">Copywriting</span>
+                        <span class="tag">Technical</span>
+                    </div>
+                </div>
+                
+                <div class="service-card" onclick="window.location.href='/browse?category=digital-marketing'">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>Digital Marketing</h3>
+                    <p>Social media management, SEO, PPC campaigns, and marketing strategy</p>
+                    <div class="price-range">Starting from ₹3,000</div>
+                    <div class="service-tags">
+                        <span class="tag">SEO</span>
+                        <span class="tag">Social Media</span>
+                        <span class="tag">Google Ads</span>
+                        <span class="tag">Analytics</span>
+                    </div>
+                </div>
+                
+                <div class="service-card" onclick="window.location.href='/browse?category=video-editing'">
+                    <i class="fas fa-video"></i>
+                    <h3>Video Production</h3>
+                    <p>Video editing, animation, motion graphics, and YouTube content</p>
+                    <div class="price-range">Starting from ₹2,000</div>
+                    <div class="service-tags">
+                        <span class="tag">After Effects</span>
+                        <span class="tag">Premiere Pro</span>
+                        <span class="tag">Animation</span>
+                        <span class="tag">YouTube</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="professionals">
+        <div class="container">
+            <h2>Featured Professionals</h2>
+            <div class="professionals-grid">
+                <div class="professional-card">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Rahul Sharma</h4>
+                    <div class="specialty">Full Stack Developer</div>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span>(4.9)</span>
+                    </div>
+                    <div class="rate">₹1,500/hour</div>
+                    <div class="skills">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">AWS</span>
+                    </div>
+                    <a href="/browse" class="btn">View Profile</a>
+                </div>
+                
+                <div class="professional-card">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Priya Patel</h4>
+                    <div class="specialty">UI/UX Designer</div>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span>(4.8)</span>
+                    </div>
+                    <div class="rate">₹1,200/hour</div>
+                    <div class="skills">
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Adobe XD</span>
+                        <span class="skill-tag">Prototyping</span>
+                        <span class="skill-tag">User Research</span>
+                    </div>
+                    <a href="/browse" class="btn">View Profile</a>
+                </div>
+                
+                <div class="professional-card">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Amit Kumar</h4>
+                    <div class="specialty">Digital Marketing Expert</div>
+                    <div class="rating">
+                        <div class="stars">★★★★☆</div>
+                        <span>(4.7)</span>
+                    </div>
+                    <div class="rate">₹800/hour</div>
+                    <div class="skills">
+                        <span class="skill-tag">Google Ads</span>
+                        <span class="skill-tag">SEO</span>
+                        <span class="skill-tag">Facebook Ads</span>
+                        <span class="skill-tag">Analytics</span>
+                    </div>
+                    <a href="/browse" class="btn">View Profile</a>
+                </div>
+                
+                <div class="professional-card">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Sneha Reddy</h4>
+                    <div class="specialty">Content Writer</div>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span>(4.9)</span>
+                    </div>
+                    <div class="rate">₹600/hour</div>
+                    <div class="skills">
+                        <span class="skill-tag">SEO Writing</span>
+                        <span class="skill-tag">Blog Posts</span>
+                        <span class="skill-tag">Copywriting</span>
+                        <span class="skill-tag">Research</span>
+                    </div>
+                    <a href="/browse" class="btn">View Profile</a>
+                </div>
+                
+                <div class="professional-card">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Vikash Singh</h4>
+                    <div class="specialty">Mobile App Developer</div>
+                    <div class="rating">
+                        <div class="stars">★★★★☆</div>
+                        <span>(4.6)</span>
+                    </div>
+                    <div class="rate">₹1,800/hour</div>
+                    <div class="skills">
+                        <span class="skill-tag">Flutter</span>
+                        <span class="skill-tag">iOS</span>
+                        <span class="skill-tag">Android</span>
+                        <span class="skill-tag">Firebase</span>
+                    </div>
+                    <a href="/browse" class="btn">View Profile</a>
+                </div>
+                
+                <div class="professional-card">
+                    <div class="professional-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Kavya Nair</h4>
+                    <div class="specialty">Video Editor</div>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span>(4.8)</span>
+                    </div>
+                    <div class="rate">₹900/hour</div>
+                    <div class="skills">
+                        <span class="skill-tag">After Effects</span>
+                        <span class="skill-tag">Premiere Pro</span>
+                        <span class="skill-tag">Motion Graphics</span>
+                        <span class="skill-tag">Color Grading</span>
+                    </div>
+                    <a href="/browse" class="btn">View Profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-search"></i>
+                    <h3>Find the Right Professional</h3>
+                    <p>Browse categories, check portfolios, and read reviews to find the perfect match for your project.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-comments"></i>
+                    <h3>Discuss Your Project</h3>
+                    <p>Contact professionals directly, discuss requirements, timeline, and get a custom quote.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-handshake"></i>
+                    <h3>Start Working Together</h3>
+                    <p>Hire the professional, track progress, and collaborate until your project is completed perfectly.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-star"></i>
+                    <h3>Review & Pay</h3>
+                    <p>Review the completed work, provide feedback, and make secure payment through our platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Professionals</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">25,000+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4.8/5</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Connect with top professionals and bring your ideas to life</p>
+            <a href="/browse" class="btn">Find Professionals</a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 DigiKart. All rights reserved. | Your gateway to professional services</p>
+        </div>
+    </footer>
+</body>
+</html>
